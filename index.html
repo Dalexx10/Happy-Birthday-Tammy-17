@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para Canelita 🎂</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #d8b4f8; /* Lila */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* SOBRE estilo reutilizado */
+    .envelope {
+      width: 250px;
+      height: 160px;
+      background-color: #d2b48c; /* Kraft */
+      position: relative;
+      cursor: pointer;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.5s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 125px solid transparent;
+      border-right: 125px solid transparent;
+      border-bottom: 80px solid #c49b6c; /* Parte superior */
+    }
+
+    .dedicatoria {
+      position: absolute;
+      bottom: 10px;
+      font-size: 12px;
+      color: #3e2c1c;
+      font-style: italic;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* CONTENEDOR DE LA IMAGEN dentro del sobre abierto */
+    #imagenCarta {
+      display: none;
+      cursor: pointer;
+      max-width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+    #imagenCarta:hover {
+      transform: scale(1.05);
+    }
+
+    /* PERGAMINO */
+    .card {
+      display: none;
+      width: 90%;
+      max-width: 500px;
+      padding: 30px;
+      background: #F5F5DC;
+      border-radius: 15px;
+      text-align: center;
+      animation: fadeIn 1.2s ease forwards;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      white-space: pre-line;
+    }
+
+    .card p {
+      font-size: 18px;
+      color: #333;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SOBRE con emoji y dedicatoria -->
+  <div class="envelope" onclick="abrirSobre()" id="sobre">
+    🌕⭐🎵
+    <div class="dedicatoria">Para Canelita, Happy Birthday</div>
+  </div>
+
+  <!-- IMAGEN dentro del sobre abierto -->
+  <img src="foto.jpg" alt="Imagen especial" id="imagenCarta" onclick="abrirPergamino()" />
+
+  <!-- PERGAMINO/CARTA -->
+  <div class="card" id="carta">
+    <p>
+      ¡Feliz cumpleaños, amor de mi vida! 💗💗💗💗💗🎂🎂🎉
+Dear Tammi, amor de mi vida y de mi existencia. Escribo esto porque quería decirte todo lo que pasa por mi cabeza en uno de los días más felices del mundo. Tu cumpleaños, la conmemoración de tu fecha, el día en el que nació el mejor ser humano en este mundo, tú, mi niña. Hoy hace 6209 días, el 25 de septiembre de 2008, nació una niña tan hermosa, que siempre estuvo destinada a brillar. A brillar con una fuerza y una luminosidad que te volviste el mismo sol, porque tú eres un sol. Amoría hermosa, estrella en evolución, gracias por vivir, gracias por existir, gracias.
+
+Contigo aprendí que vivir es amar, que besar es abrazar, que sentir es vivir. Me has enseñado que vivir es amor, mi amor, porque desde que llegaste a mi vida, llegaste transformando todo. Me hiciste cuestionarme si la vida valía la pena, cuando encontré tus ojos, amor, decidí que con ese amor lo puedo todo. Por eso puedo denominarte como que eres el amor de mi vida. Quiero que hoy, más que nunca, recuerdes todo el bien que has hecho en este mundo en los 6209 días, 17 años. Todo lo que has hecho en cosas positivas en mi, en el mundo. Tú eres un legado mejor gracias a tu ternura.
+
+Recuerda que jamás estarás sola en esta vida, porque me tienes a mí, y contigo quiero caminar los años que nos queden en la tierra, porque hoy más que nunca me doy cuenta que estamos en esto como pareja. Y eso ya es haber ganado en esta vida.
+
+Amor mío, hoy también recuerda lo mucho que te admiro, lo mucho que me inspiras. Eres lo mejor, amor mío.
+
+Gracias por estar viva, Felices 17 vueltas al Sol.
+    </p>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti"></canvas>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>
+    function abrirSobre() {
+      // Ocultar el sobre y mostrar la imagen
+      document.getElementById('sobre').style.display = 'none';
+      document.getElementById('imagenCarta').style.display = 'block';
+    }
+
+    function abrirPergamino() {
+      // Ocultar la imagen y mostrar la carta (pergamino)
+      document.getElementById('imagenCarta').style.display = 'none';
+      document.getElementById('carta').style.display = 'block';
+
+      // Confeti 🎉
+      confetti({
+        particleCount: 250,
+        spread: 120,
+        origin: { y: 0.6 }
+      });
+    }
+  </script>
+
+</body>
+</html>
+	
